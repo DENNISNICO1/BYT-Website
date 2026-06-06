@@ -1,0 +1,301 @@
+/* ============================================================
+   Berliner Yoga Team – gemeinsames Stylesheet (Konzept)
+   ============================================================ */
+:root{
+  --accent:#eb532a;          /* Marken-Orange-Rot – sparsam einsetzen */
+  --accent-deep:#c63d18;
+  --ink:#2c2723;             /* warmes Fast-Schwarz */
+  --ink-soft:#6b635b;        /* gedämpfter Text */
+  --cream:#ffffff;           /* sauberes Weiß wie im Original */
+  --cream-2:#f6f4f1;         /* sehr dezentes Hellgrau */
+  --sage:#8b9580;            /* ruhiges Naturgrün, nur als Detail */
+  --sand:#e6ddd0;
+  --white:#ffffff;
+  --line:rgba(44,39,35,.10);
+  --shadow:0 16px 44px -22px rgba(44,39,35,.28);
+  --r-pill:999px;
+  --serif:"Noto Serif",Georgia,serif;
+  --sans:"Noto Sans",-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  font-size:17px;               /* gut lesbar, aber ruhiger (alt war 13px) */
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--accent-deep);text-underline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:0 0 8px 0;z-index:200}
+.skip-link:focus{left:0}
+
+/* ---------- Layout: Seitenleiste links (Desktop) ---------- */
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+
+.sidebar{
+  position:sticky;top:0;align-self:start;height:100vh;
+  display:flex;flex-direction:column;
+  padding:2.4rem 2rem;
+  background:var(--cream-2);
+  border-right:1px solid var(--line);
+}
+.brand{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit}
+.brand .mark{
+  width:88px;height:88px;border-radius:var(--r-pill);
+  background:#fff;object-fit:contain;padding:8px;display:block;
+  box-shadow:var(--shadow);
+}
+.brand .name{font-family:var(--serif);font-size:1.45rem;line-height:1.1;margin-top:.6rem}
+.brand .name small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);letter-spacing:.16em;text-transform:uppercase;margin-top:.35rem}
+
+/* Navigation mit Kreis-Markern (modernes Aufgreifen des alten Motivs) */
+.nav{margin-top:2.6rem;display:flex;flex-direction:column;gap:.2rem}
+.nav a{
+  display:flex;align-items:center;gap:.85rem;
+  text-decoration:none;color:var(--ink);font-size:1.02rem;
+  padding:.6rem .4rem;border-radius:10px;transition:.2s;
+}
+.nav a .dot{
+  width:14px;height:14px;border-radius:var(--r-pill);
+  border:2px solid var(--sage);flex:none;transition:.2s;
+}
+.nav a:hover{background:rgba(235,83,42,.07);color:var(--accent-deep)}
+.nav a:hover .dot,.nav a[aria-current="page"] .dot{background:var(--accent);border-color:var(--accent)}
+.nav a[aria-current="page"]{font-weight:600}
+
+.sidebar-foot{margin-top:auto;padding-top:1.6rem;font-size:.82rem;color:var(--ink-soft);line-height:1.5}
+.sidebar-foot a{color:var(--ink-soft)}
+
+/* mobile Kopfzeile + Toggle (nur < 900px sichtbar) */
+.topbar{display:none}
+
+/* ---------- Inhalt ---------- */
+.content{padding:0}
+.wrap{max-width:900px;padding:0 clamp(1.6rem,6vw,5.5rem);margin:0 auto}
+
+/* Seitenkopf für Unterseiten */
+.page-head{padding:clamp(2.6rem,7vh,5rem) 0 clamp(1rem,3vh,2rem)}
+.page-head.with-accent{display:grid;grid-template-columns:1fr auto;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.page-head .accent-circle{width:clamp(120px,17vw,180px);aspect-ratio:1;border-radius:var(--r-pill);object-fit:cover;box-shadow:var(--shadow);justify-self:end}
+.page-head .eyebrow{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:600}
+.page-head h1{font-size:clamp(2rem,4vw,2.8rem);margin:.7rem 0 1rem}
+.page-head p{font-size:1.12rem;color:var(--ink-soft);max-width:60ch}
+
+/* Hero (Startseite) */
+.hero{
+  position:relative;
+  padding:clamp(3rem,8vh,6rem) 0 clamp(3rem,6vh,5rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center;
+}
+.hero .eyebrow{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:600}
+.hero h1{font-size:clamp(2.2rem,4.5vw,3.2rem);margin:.9rem 0 1.1rem}
+.hero p.lead{font-size:1.12rem;color:var(--ink-soft);max-width:36ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:1.05rem;font-weight:600;
+  padding:.95rem 1.7rem;border-radius:var(--r-pill);
+  text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* großer Kreis im Hero = Foto-Platzhalter (Kreis-Motiv) */
+.hero-circle{
+  position:relative;aspect-ratio:1;border-radius:var(--r-pill);
+  background:radial-gradient(circle at 30% 25%,var(--sand),#cfd3c4);
+  display:grid;place-items:center;text-align:center;color:#3c4133;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-circle span{font-size:.85rem;padding:1rem;opacity:.8}
+.hero-circle img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-pill);display:block}
+
+/* Zitat */
+.quote{
+  margin:clamp(2rem,5vh,3.5rem) 0;padding:0 clamp(1rem,4vw,2.5rem);
+  position:relative;text-align:center;
+}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.5;color:var(--ink);max-width:30ch;margin:0 auto}
+.quote cite{display:block;margin-top:1rem;font-style:normal;font-size:.92rem;color:var(--ink-soft);letter-spacing:.04em}
+
+/* Sektionen */
+section.block{padding:clamp(2.2rem,5vh,3.4rem) 0}
+.section-head{margin-bottom:1.4rem}
+.section-head h2{font-size:clamp(1.5rem,3vw,2rem)}
+.lede{font-size:1.05rem;max-width:62ch;color:var(--ink-soft)}
+
+/* Angebots-Karten mit Kreis */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem;margin-top:2.2rem}
+.card{
+  background:var(--white);border-radius:24px;padding:2rem 1.8rem;
+  border:1px solid rgba(44,39,35,.07);transition:.25s;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:.7rem;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .icon{
+  width:58px;height:58px;border-radius:var(--r-pill);
+  background:var(--cream-2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:1.5rem;color:var(--sage);margin-bottom:.4rem;
+}
+.card h3{font-size:1.3rem}
+.card p{font-size:1rem;color:var(--ink-soft)}
+.card .more{margin-top:auto;color:var(--accent-deep);font-weight:600;font-size:.98rem}
+
+/* Team – runde Portrait-Platzhalter */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;margin-top:2.2rem;text-align:center}
+.member .photo{
+  width:160px;height:160px;border-radius:var(--r-pill);margin:0 auto 1rem;
+  background:radial-gradient(circle at 30% 25%,var(--sand),var(--sage));
+  display:grid;place-items:center;color:#3c4133;font-size:.82rem;text-align:center;
+  box-shadow:var(--shadow);border:4px solid var(--white);
+}
+.member img.photo{object-fit:cover;padding:0;display:block}
+.member h3{font-size:1.25rem}
+.member h3 a{color:inherit;text-decoration:none}
+.member h3 a:hover{color:var(--accent-deep)}
+.member p{font-size:.98rem;color:var(--ink-soft)}
+.member .more{display:inline-block;margin-top:.6rem;color:var(--accent-deep);font-weight:600;font-size:.98rem;text-decoration:none}
+.member .more:hover{text-decoration:underline}
+.badge-new{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:var(--r-pill);margin-left:.5rem;vertical-align:middle}
+
+/* erweiterte Team-Profile (Kontaktseite) */
+.profile{display:grid;grid-template-columns:180px 1fr;gap:2rem;align-items:start;margin-top:2.4rem}
+.profile .photo{
+  width:180px;height:180px;border-radius:var(--r-pill);
+  background:radial-gradient(circle at 30% 25%,var(--sand),var(--sage));
+  display:grid;place-items:center;color:#3c4133;font-size:.82rem;text-align:center;
+  box-shadow:var(--shadow);border:4px solid var(--white);
+}
+.profile img.photo{object-fit:cover;padding:0}
+.profile h3{font-size:1.4rem;margin-bottom:.2rem}
+.profile .role{color:var(--accent-deep);font-weight:600;font-size:.95rem;margin-bottom:.7rem}
+.profile p{color:var(--ink-soft);max-width:52ch}
+
+/* Kassen-/Info-Hinweis */
+.note{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:rgba(125,138,111,.13);border-radius:20px;padding:1.4rem 1.6rem;margin-top:2rem;
+  font-size:1.02rem;
+}
+.note .ring{width:26px;height:26px;border-radius:var(--r-pill);border:3px solid var(--sage);flex:none;margin-top:.2rem}
+
+/* Schlichter Abschluss-Verweis zur Kontaktseite */
+.cta-band{
+  text-align:center;padding:clamp(2.4rem,6vh,3.6rem) 1.5rem;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:clamp(2rem,5vh,3rem) 0;
+}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2rem)}
+.cta-band p{color:var(--ink-soft);margin:.6rem 0 1.6rem}
+
+/* ---------- Kontakt / Anmeldeformular ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,3.5rem);align-items:start;margin-top:1rem}
+.form-card{
+  background:var(--cream-2);border:1px solid var(--line);
+  border-radius:24px;padding:clamp(1.6rem,4vw,2.4rem);
+}
+.field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem}
+.field label{font-size:.95rem;font-weight:600}
+.field .req{color:var(--accent-deep)}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:1.02rem;padding:.8rem .95rem;border-radius:12px;
+  border:1px solid rgba(44,39,35,.18);background:var(--white);color:var(--ink);width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.field textarea{resize:vertical}
+.form-hint{font-size:.85rem;color:var(--ink-soft);margin-top:.6rem}
+
+.contact-info{font-size:1.05rem;line-height:1.85}
+.contact-info a{color:var(--accent-deep);font-weight:600}
+.contact-info .label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:1.4rem 0 .3rem}
+.contact-info .label:first-child{margin-top:0}
+
+/* ---------- Textseiten (Prosa) ---------- */
+.prose{max-width:66ch;font-size:1.06rem}
+.prose p{margin-bottom:1.1rem}
+.prose h2{font-size:clamp(1.35rem,2.6vw,1.7rem);margin:2.2rem 0 .7rem}
+.prose ul{margin:0 0 1.3rem 1.3rem}
+.prose li{margin-bottom:.45rem}
+.prose .pull{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.5;color:var(--ink);border-left:3px solid var(--accent);padding-left:1.1rem;margin:1.8rem 0}
+
+/* ---------- Stundenplan ---------- */
+.table-wrap{overflow-x:auto;margin-top:1rem}
+table.schedule{border-collapse:collapse;width:100%;font-size:1rem;min-width:520px}
+table.schedule caption{text-align:left;font-family:var(--serif);font-size:1.25rem;color:var(--ink);margin:1.8rem 0 .5rem}
+table.schedule th,table.schedule td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.schedule thead th{font-family:var(--sans);font-weight:600;color:var(--ink-soft);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+table.schedule td .time{font-weight:600;white-space:nowrap}
+
+/* ---------- Preisliste ---------- */
+.price-list{list-style:none;margin-top:1.4rem;display:grid;gap:.8rem;max-width:640px}
+.price-list li{display:flex;justify-content:space-between;gap:1.2rem;align-items:baseline;padding:1rem 1.2rem;background:var(--cream-2);border:1px solid var(--line);border-radius:14px}
+.price-list .label{font-weight:600}
+.price-list .desc{display:block;font-weight:400;color:var(--ink-soft);font-size:.92rem;margin-top:.2rem}
+.price-list .price{font-weight:600;color:var(--accent-deep);white-space:nowrap;font-size:1.1rem}
+
+/* ---------- Institut (im fokus.) ---------- */
+.institute{display:flex;gap:1.4rem;align-items:center;background:var(--cream-2);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.6rem;margin-top:1rem}
+.institute img{width:92px;height:92px;border-radius:16px;flex:none;display:block}
+.institute p{color:var(--ink-soft);margin:0}
+@media(max-width:520px){.institute{flex-direction:column;text-align:center}}
+
+/* ---------- Link-Liste ---------- */
+.link-list{list-style:none;margin-top:1rem;display:grid;gap:.6rem}
+.link-list a{font-weight:600}
+.link-list small{display:block;color:var(--ink-soft);font-weight:400}
+
+/* Footer */
+.site-foot{padding:2.5rem 0 4rem;border-top:1px solid var(--line);margin-top:2rem;font-size:.95rem;color:var(--ink-soft)}
+.site-foot a{color:var(--ink-soft);text-decoration:none;margin-right:1.4rem;white-space:nowrap}
+.site-foot a:hover{color:var(--accent-deep)}
+
+/* sanfter Einblende-Effekt beim Laden */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .reveal:nth-child(2){animation-delay:.08s}
+  .hero .eyebrow{animation:rise .7s .05s both}
+  .hero h1{animation:rise .7s .15s both}
+  .hero p.lead{animation:rise .7s .28s both}
+  .hero .cta-row{animation:rise .7s .4s both}
+  .hero-circle{animation:rise .9s .3s both}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 1.2rem;position:sticky;top:0;z-index:100;
+    background:var(--white);border-bottom:1px solid var(--line);
+  }
+  .topbar .brand-mini{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.15rem}
+  .topbar .brand-mini .mark{width:42px;height:42px;background:#fff;object-fit:contain;padding:3px;border-radius:var(--r-pill);display:block}
+  .menu-toggle{font-size:1rem;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:var(--r-pill);padding:.6rem 1.1rem;cursor:pointer}
+  .sidebar{
+    position:fixed;inset:0 0 0 auto;width:min(82vw,340px);height:100vh;z-index:150;
+    transform:translateX(100%);transition:transform .3s ease;box-shadow:var(--shadow);
+  }
+  .sidebar.open{transform:none}
+  .sidebar .close{align-self:flex-end;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero .cta-row{justify-content:center}
+  .hero-circle{max-width:320px;margin:0 auto;order:-1}
+  .hero p.lead{margin:0 auto}
+  .contact-grid{grid-template-columns:1fr}
+  .page-head.with-accent{grid-template-columns:1fr}
+  .page-head .accent-circle{display:none}
+  .profile{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .profile p{max-width:none}
+}
+@media (min-width:901px){.topbar,.sidebar .close{display:none}}
